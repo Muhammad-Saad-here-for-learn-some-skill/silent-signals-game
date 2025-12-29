@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Silent Signals Game</title>
+<style>
+body { font-family: Arial; background:#111; color:white; text-align:center; }
+button { padding:10px 20px; margin:5px; font-size:16px; cursor:pointer; }
+.box { max-width:600px; margin:auto; background:#222; padding:20px; border-radius:10px; }
+</style>
+</head>
+
+<body>
+<h1>🎮 SILENT SIGNALS</h1>
+<p>Non-Verbal Communication Game</p>
+
+<div class="box" id="game"></div>
+<h2 id="score">Score: 0</h2>
+
+<script>
+let score = 0;
+let level = 0;
+
+const questions = [
+{
+q:"A person enters with raised eyebrows and wide eyes 😲",
+a:["Angry","Surprised","Bored"],
+c:1
+},
+{
+q:"A person gives a thumbs-up 👍",
+a:["Disapproval","Approval","Confusion"],
+c:1
+},
+{
+q:"Arms crossed & leaning back",
+a:["Defensive / Uninterested","Friendly","Excited"],
+c:0
+},
+{
+q:"Avoids eye contact & looks down",
+a:["Confidence","Nervousness","Aggression"],
+c:1
+},
+{
+q:"Silent, avoids eye contact, checking phone",
+a:["Interested","Disengaged / Bored","Angry"],
+c:1
+}
+];
+
+function load(){
+if(level>=questions.length){
+document.getElementById("game").innerHTML =
+"<h2>🏁 Game Over</h2><h3>Final Score: "+score+"</h3>";
+return;
+}
+
+let q = questions[level];
+let html = "<h3>LEVEL "+(level+1)+"</h3><p>"+q.q+"</p>";
+
+q.a.forEach((opt,i)=>{
+html += `<button onclick="check(${i})">${opt}</button><br>`;
+});
+
+document.getElementById("game").innerHTML = html;
+}
+
+function check(i){
+if(i===questions[level].c){
+alert("✅ Correct!");
+score+=10;
+}else{
+alert("❌ Wrong!");
+score-=5;
+}
+level++;
+document.getElementById("score").innerText="Score: "+score;
+load();
+}
+
+load();
+</script>
+</body>
+</html>
